@@ -807,7 +807,17 @@ body.design-hub-open>#designHubFrame{display:block}
     "desc":"طراحی رابط کاربری، صفحات وب، لندینگ‌پیج و بنرهای دیجیتال.",
     "images":[
       {"src":"images/page-28.jpg","cap":"طراحی بنر وب‌سایت TAJ Travel"},
-      {"src":"images/page-29.jpg","cap":"ماکاپ وب‌سایت خدمات VIP ایران‌خودرو"}
+      {"src":"images/page-29.jpg","cap":"ماکاپ وب‌سایت خدمات VIP ایران‌خودرو"},
+      {"src":"images/web/web-01.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 01"},
+      {"src":"images/web/web-02.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 02"},
+      {"src":"images/web/web-03.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 03"},
+      {"src":"images/web/web-04.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 04"},
+      {"src":"images/web/web-05.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 05"},
+      {"src":"images/web/web-06.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 06"},
+      {"src":"images/web/web-07.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 07"},
+      {"src":"images/web/web-08.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 08"},
+      {"src":"images/web/web-09.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 09"},
+      {"src":"images/web/web-10.webp","cap":"نمونه‌کار طراحی وب و رابط کاربری 10"}
     ]
   },
 {
@@ -879,6 +889,7 @@ body.design-hub-open>#designHubFrame{display:block}
   // Try the declared path, then the known directory variants.
   // Use the actually loaded image for both the gallery and the lightbox.
   function portfolioPaths(src) {
+    if (/^images\/web\/web-\d+\.webp$/.test(src)) return [src];
     const filename = src.split('/').pop();
     const directories = ['images/branding', 'IMAGE/branding', 'Images/branding',
                          'images', 'IMAGE', 'image', 'Images'];
