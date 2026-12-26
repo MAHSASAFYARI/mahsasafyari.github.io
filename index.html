@@ -862,10 +862,12 @@ footer strong{color:#fff;}
   });
 
 
-  // Try common folder spellings without hiding missing images silently.
+  // Missing portfolio images should never leave a visible placeholder.
+  // Try the known folder variants, then remove the complete image card.
   function tryPortfolioImagePath(img) {
-    const original = img.dataset.original || img.getAttribute('src');
-    img.dataset.original = original;
+    const original = img.dataset.original || img.getAttribute('src') || '';
+    if (!img.dataset.original) img.dataset.original = original;
+
     const filename = original.split('/').pop();
     const candidates = [
       original,
@@ -876,22 +878,19 @@ footer strong{color:#fff;}
       `IMAGE/branding/${filename}`,
       filename
     ];
+
     const next = Number(img.dataset.pathIndex || '0') + 1;
     if (next < candidates.length) {
       img.dataset.pathIndex = String(next);
       img.src = candidates[next];
-    } else {
-      img.onerror = null;
-      img.style.display = 'none';
-      const fig = img.closest('figure');
-      fig.classList.add('missing-image');
-      fig.style.cssText = 'min-height:190px;background:#252529;border:1px dashed #777;display:flex;align-items:center;justify-content:center;padding:20px;cursor:default';
-      const message = document.createElement('div');
-      message.style.cssText = 'color:#ddd;text-align:center;line-height:2;overflow-wrap:anywhere';
-      message.textContent = `تصویر ${filename} پیدا نشد — پوشه تصاویر را کنار فایل HTML بررسی کنید.`;
-      fig.appendChild(message);
+      return;
     }
+
+    img.onerror = null;
+    const card = img.closest('figure') || img.closest('.port-thumb');
+    if (card) card.remove();
   }
+
 
   const categoryView = document.getElementById('categoryView');
   const catFa = document.getElementById('catFa');
@@ -905,9 +904,11 @@ footer strong{color:#fff;}
     catFa.textContent = c.fa;
     catEn.innerHTML = c.en;
     catDesc.textContent = c.desc;
-    catGallery.innerHTML = c.images.map(img =>
-      `<figure data-src="${img.src}"><img src="${img.src}" alt="${img.cap}" loading="lazy" onerror="tryPortfolioImagePath(this)"></figure>`
-    ).join('');
+    catGallery.innerHTML = (c.images || [])
+      .filter(img => img && typeof img.src === 'string' && img.src.trim())
+      .map(img =>
+        `<figure data-src="${img.src}"><img src="${img.src}" alt="${img.cap || ''}" loading="lazy" onerror="tryPortfolioImagePath(this)"></figure>`
+      ).join('');
     document.body.classList.add('cat-open');
     categoryView.classList.add('open');
     window.scrollTo(0,0);
